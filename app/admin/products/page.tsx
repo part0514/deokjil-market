@@ -5,6 +5,7 @@ import CrawlHistoryPanel from '@/app/admin/products/CrawlHistoryPanel';
 import CrawlImporter from '@/app/admin/products/CrawlImporter';
 import CrawlTargetManager from '@/app/admin/products/CrawlTargetManager';
 import ManualProductManager from '@/app/admin/products/ManualProductManager';
+import NaverShoppingImporter from '@/app/admin/products/NaverShoppingImporter';
 import PasswordChangePanel from '@/app/admin/products/PasswordChangePanel';
 import LogoutButton from '@/components/LogoutButton';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
@@ -95,8 +96,8 @@ export default async function AdminProductsPage({
   }));
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-950">
-      <div className="mx-auto max-w-7xl">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 py-8 text-slate-950">
+      <div className="mx-auto max-w-7xl min-w-0">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="mb-1 text-sm font-bold text-blue-600">관리자</p>
@@ -122,11 +123,14 @@ export default async function AdminProductsPage({
           </div>
         </div>
 
-        <div className="grid gap-8">
+        <div className="grid min-w-0 gap-8">
           <AdminDashboard stats={dashboardStats} />
-          <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-            <CrawlImporter />
-            <div className="grid gap-8">
+          <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div className="grid min-w-0 gap-8">
+              <CrawlImporter />
+              <NaverShoppingImporter />
+            </div>
+            <div className="grid min-w-0 gap-8">
               <CrawlTargetManager targets={targets} />
               <PasswordChangePanel />
             </div>

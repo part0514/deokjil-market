@@ -111,10 +111,10 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
   };
 
   return (
-    <section className="grid gap-6">
+    <section className="grid min-w-0 gap-6">
       <form
         onSubmit={handleSubmit}
-        className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="grid min-w-0 gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -136,7 +136,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
           )}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-[1fr_180px]">
+        <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_180px]">
           <label className="block">
             <span className="mb-1 block text-sm font-bold">크리에이터 이름</span>
             <input
@@ -205,7 +205,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
         </button>
       </form>
 
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-100 px-6 py-4">
           <h2 className="text-xl font-extrabold">저장된 수집 대상</h2>
         </div>
@@ -218,11 +218,11 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
           targets.map((target) => (
             <div
               key={target.id}
-              className="grid gap-3 border-b border-slate-100 px-4 py-3 text-sm last:border-b-0 md:grid-cols-[1fr_auto] md:items-center"
+              className="grid min-w-0 gap-3 border-b border-slate-100 px-4 py-3 text-sm last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
             >
               <div className="min-w-0">
                 <p className="font-bold">{target.name}</p>
-                <p className="truncate text-slate-500">
+                <p className="break-all text-slate-500 md:truncate">
                   {target.platform} · {target.url}
                 </p>
                 {target.visible && (
@@ -231,7 +231,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
                   </p>
                 )}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 md:justify-end">
                 <button
                   onClick={() => startCrawl(target.id)}
                   disabled={busyId === target.id}
@@ -259,7 +259,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
       </section>
 
       {message && (
-        <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+        <div className="break-words rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
           {message}
         </div>
       )}

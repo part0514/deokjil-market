@@ -126,10 +126,10 @@ export default function CrawlImporter() {
   const summary = job.result?.[0];
 
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <form
         onSubmit={handleSubmit}
-        className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="grid min-w-0 gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
       >
         <div>
           <p className="text-sm font-bold text-blue-600">즉시 수집</p>
@@ -203,7 +203,7 @@ export default function CrawlImporter() {
         </div>
       </form>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-blue-600">수집 상태</p>
@@ -246,20 +246,24 @@ export default function CrawlImporter() {
         </p>
 
         {message && (
-          <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          <div className="mb-4 break-words rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
             {message}
           </div>
         )}
 
         {job.error && (
-          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div className="mb-4 break-words rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
             {job.error}
           </div>
         )}
 
-        <div className="max-h-72 overflow-auto rounded-lg bg-slate-950 p-4 font-mono text-xs text-slate-100">
+        <div className="max-h-72 min-w-0 overflow-auto rounded-lg bg-slate-950 p-4 font-mono text-xs text-slate-100">
           {job.logs.length > 0 ? (
-            job.logs.map((log, index) => <p key={`${log}-${index}`}>{log}</p>)
+            job.logs.map((log, index) => (
+              <p key={`${log}-${index}`} className="break-all whitespace-pre-wrap">
+                {log}
+              </p>
+            ))
           ) : (
             <p className="text-slate-400">아직 수집 로그가 없습니다.</p>
           )}
