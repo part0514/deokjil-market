@@ -338,8 +338,8 @@ function normalizeImageUrl(url: string | undefined) {
 }
 
 async function collectSmartStoreProductsFromNaverSearchApi(target: CrawlTarget) {
-  const clientId = process.env.NAVER_SHOPPING_CLIENT_ID;
-  const clientSecret = process.env.NAVER_SHOPPING_CLIENT_SECRET;
+  const clientId = process.env['NAVER_SHOPPING_CLIENT_ID'];
+  const clientSecret = process.env['NAVER_SHOPPING_CLIENT_SECRET'];
 
   if (!clientId || !clientSecret) return [];
 
