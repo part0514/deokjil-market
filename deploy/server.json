@@ -1,6 +1,6 @@
 {
   "name": "deokjil-market-production",
-  "publicUrl": "https://deokjilmarket.com",
+  "publicUrl": "https://deokjilmarket.pages.dev",
   "serverIp": "34.70.67.118",
   "sshUser": "deokjil-market-oracle",
   "sshPrivateKey": "deploy/keys/oracle_deokjil",

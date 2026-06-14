@@ -4,7 +4,7 @@ When asked to deploy this project, use `DEPLOYMENT.md` and `deploy/server.json`.
 
 Default production target:
 
-- URL: `https://deokjilmarket.com`
+- URL: `https://deokjilmarket.pages.dev`
 - Server IP: `34.70.67.118`
 - SSH: `deokjil-market-oracle@34.70.67.118`
 - Key: `deploy/keys/oracle_deokjil`

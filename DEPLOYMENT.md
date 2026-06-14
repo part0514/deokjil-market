@@ -4,7 +4,7 @@ This file is intentionally explicit so a future Codex chat can deploy without as
 
 ## Production Server
 
-- Public URL: `https://deokjilmarket.com`
+- Public URL: `https://deokjilmarket.pages.dev`
 - Server IP: `34.70.67.118`
 - SSH target: `deokjil-market-oracle@34.70.67.118`
 - Private key: `deploy/keys/oracle_deokjil`
@@ -47,13 +47,13 @@ ssh -i $key deokjil-market-oracle@34.70.67.118 "curl -I http://127.0.0.1:3000"
 Public verification:
 
 ```powershell
-curl.exe -I https://deokjilmarket.com
+curl.exe -I https://deokjilmarket.pages.dev
 ```
 
 ## Important
 
 - `http://34.70.67.118:3000` is expected to fail externally.
-- Use `https://deokjilmarket.com` after DNS and SSL are active. The server IP remains `34.70.67.118`.
+- Use `https://deokjilmarket.pages.dev` for public access through Cloudflare Pages. The Oracle server IP remains `34.70.67.118` and keeps running the real Next.js app, SQLite database, uploads, and crawler.
 - Keep the server `.env`; it contains production secrets.
 - Keep `data/dev.db`; it contains production data.
 
@@ -76,3 +76,14 @@ GMAIL_SMTP_FROM="덕질마켓 <sender@gmail.com>"
 `SMTP_PROVIDER_ORDER` controls fallback order. For example, `naver,gmail` tries Naver first and Gmail second. The legacy `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` values still work if `default` is included in the order.
 
 Without these values, `/api/auth/email-verification` returns an error instead of silently creating an account.
+
+## Cloudflare Pages Proxy
+
+The `deokjilmarket.pages.dev` hostname is served by a tiny Cloudflare Pages Worker in `cloudflare-pages-proxy/`. It proxies traffic to the Oracle server so the full Node.js app, SQLite data, uploads, and Playwright crawler keep working on the VM.
+
+Deploy the proxy after logging in to Cloudflare:
+
+```powershell
+npx wrangler login
+npx wrangler pages deploy cloudflare-pages-proxy --project-name=deokjilmarket
+```
