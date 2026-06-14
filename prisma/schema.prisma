@@ -1,0 +1,235 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Creator {
+  id           Int       @id @default(autoincrement())
+  name         String
+  category     String?
+  platform     String
+  profileImage String?
+  url          String
+  createdAt    DateTime  @default(now())
+  products     Product[]
+}
+
+model Product {
+  id               Int         @id @default(autoincrement())
+  creatorId        Int
+  creator          Creator     @relation(fields: [creatorId], references: [id])
+  name             String
+  category         String?
+  price            Int
+  previousPrice    Int?
+  priceChangedAt   DateTime?
+  image            String?
+  description      String?
+  productUrl       String      @unique
+  platform         String
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @default(now()) @updatedAt
+  lastSeenAt       DateTime?
+  unavailableSince DateTime?
+  tradePosts       TradePost[]
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model SavedCrawlTarget {
+  id        Int      @id @default(autoincrement())
+  name      String
+  platform  String
+  url       String   @unique
+  visible   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CrawlHistory {
+  id                Int      @id @default(autoincrement())
+  targetName        String
+  platform          String
+  url               String?
+  foundCount        Int
+  savedCount        Int
+  newCount          Int
+  existingCount     Int
+  priceChangedCount Int
+  unavailableCount  Int
+  status            String
+  error             String?
+  createdAt         DateTime @default(now())
+}
+
+model AdminAccount {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model User {
+  id                     Int                @id @default(autoincrement())
+  email                  String             @unique
+  username               String             @unique
+  passwordHash           String
+  emailVerifiedAt        DateTime?
+  termsAgreedAt          DateTime?
+  privacyAgreedAt        DateTime?
+  emailMarketingConsent  Boolean            @default(false)
+  smsMarketingConsent    Boolean            @default(false)
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  tradePosts             TradePost[]
+  tradeFavorites         TradeFavorite[]
+  tradeInquiries         TradeInquiry[]     @relation("TradeInquiryBuyer")
+  receivedInquiries      TradeInquiry[]     @relation("TradeInquirySeller")
+  tradeReports           TradeReport[]
+  tradeChatBuyerThreads  TradeChatThread[]  @relation("TradeChatBuyer")
+  tradeChatSellerThreads TradeChatThread[]  @relation("TradeChatSeller")
+  tradeChatMessages      TradeChatMessage[]
+}
+
+model EmailVerificationCode {
+  id         Int       @id @default(autoincrement())
+  email      String
+  codeHash   String
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
+
+model TradePost {
+  id                  Int               @id @default(autoincrement())
+  sellerId            Int
+  seller              User              @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  linkedProductId     Int?
+  linkedProduct       Product?          @relation(fields: [linkedProductId], references: [id], onDelete: SetNull)
+  title               String
+  category            String
+  creatorName         String
+  originalPrice       Int
+  originalPriceSource String?
+  salePrice           Int
+  condition           String
+  description         String
+  tradeMethod         String            @default("택배")
+  region              String
+  status              String            @default("판매중")
+  isHidden            Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  images              TradeImage[]
+  favorites           TradeFavorite[]
+  inquiries           TradeInquiry[]
+  reports             TradeReport[]
+  chatThreads         TradeChatThread[]
+
+  @@index([sellerId, createdAt])
+  @@index([category, creatorName])
+  @@index([status, isHidden])
+}
+
+model TradeImage {
+  id        Int       @id @default(autoincrement())
+  postId    Int
+  post      TradePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+}
+
+model TradeFavorite {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId    Int
+  post      TradePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model TradeInquiry {
+  id        Int       @id @default(autoincrement())
+  postId    Int
+  post      TradePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  buyerId   Int
+  buyer     User      @relation("TradeInquiryBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId  Int
+  seller    User      @relation("TradeInquirySeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  message   String
+  isRead    Boolean   @default(false)
+  createdAt DateTime  @default(now())
+
+  @@index([postId, createdAt])
+  @@index([sellerId, isRead])
+}
+
+model TradeChatThread {
+  id        Int                @id @default(autoincrement())
+  postId    Int
+  post      TradePost          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  buyerId   Int
+  buyer     User               @relation("TradeChatBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  sellerId  Int
+  seller    User               @relation("TradeChatSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  messages  TradeChatMessage[]
+
+  @@unique([postId, buyerId])
+  @@index([sellerId, updatedAt])
+  @@index([buyerId, updatedAt])
+}
+
+model TradeChatMessage {
+  id        Int             @id @default(autoincrement())
+  threadId  Int
+  thread    TradeChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  senderId  Int
+  sender    User            @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  message   String
+  createdAt DateTime        @default(now())
+  readAt    DateTime?
+
+  @@index([threadId, createdAt])
+}
+
+model TradeReport {
+  id          Int       @id @default(autoincrement())
+  postId      Int
+  post        TradePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reporterId  Int
+  reporter    User      @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reason      String
+  description String?
+  status      String    @default("접수")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([postId, createdAt])
+  @@index([status, createdAt])
+}
+
+model TradeSetting {
+  id                  Int      @id @default(1)
+  maxSalePricePercent Int      @default(100)
+  maxImageSizeMb      Int      @default(5)
+  updatedAt           DateTime @updatedAt
+}

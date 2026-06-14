@@ -1,0 +1,13 @@
+#cloud-config
+package_update: true
+packages:
+  - unzip
+  - curl
+  - openssl
+  - rsync
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker ubuntu
+  - systemctl enable docker
+  - systemctl start docker
+final_message: "Oracle VM is ready for Deokjil Market deploy."

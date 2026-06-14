@@ -1,0 +1,17 @@
+{
+  "name": "deokjil-market-production",
+  "publicUrl": "https://deokjilmarket.com",
+  "serverIp": "34.70.67.118",
+  "sshUser": "deokjil-market-oracle",
+  "sshPrivateKey": "deploy/keys/oracle_deokjil",
+  "sshPublicKeyLabel": "deokjil-market-oracle",
+  "runtimeDir": "/home/deokjil-market-oracle/deokjil-market-runtime",
+  "systemdService": "deokjil-market",
+  "databaseUrl": "file:/home/deokjil-market-oracle/deokjil-market-runtime/data/dev.db",
+  "notes": [
+    "Public traffic uses nginx on port 80. Do not use :3000 from outside; cloud firewall blocks it.",
+    "The app process listens on 0.0.0.0:3000 behind nginx.",
+    "Preserve .env and data/dev.db on every deploy.",
+    "The old Docker deploy path is not the active production path."
+  ]
+}

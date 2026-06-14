@@ -1,0 +1,43 @@
+{
+  "name": "deokjil-market",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:public": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "start:public": "next start -H 0.0.0.0 -p 3000",
+    "tunnel": "npx --yes localtunnel --port 3000 --local-host localhost",
+    "docker:up": "docker compose up -d --build",
+    "docker:logs": "docker compose logs -f",
+    "docker:down": "docker compose down",
+    "lint": "eslint",
+    "crawl:goods": "tsx scripts/crawlMarpple.ts",
+    "crawl:goods:visible": "set CRAWL_VISIBLE=1&& tsx scripts/crawlMarpple.ts",
+    "crawl:marpple": "tsx scripts/crawlMarpple.ts",
+    "crawl:marpple:visible": "set CRAWL_VISIBLE=1&& tsx scripts/crawlMarpple.ts",
+    "seed:trades": "tsx scripts/seedTradeDummy.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "next": "16.1.6",
+    "nodemailer": "^8.0.11",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "playwright": "^1.58.2",
+    "prisma": "^6.19.2",
+    "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  }
+}
