@@ -196,8 +196,8 @@ export default function ManualProductManager({ products, initialEditId }: Manual
   };
 
   return (
-    <section className="grid gap-6">
-      <form onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="grid min-w-0 gap-6">
+      <form onSubmit={handleSubmit} className="grid min-w-0 gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-blue-600">{isEditing ? '상품 수정' : '수동 등록'}</p>
@@ -321,14 +321,14 @@ export default function ManualProductManager({ products, initialEditId }: Manual
         </button>
       </form>
 
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="grid gap-4 border-b border-slate-100 px-6 py-4">
           <div>
             <p className="text-sm font-bold text-blue-600">상품 관리</p>
             <h2 className="text-xl font-extrabold">검색, 필터, 일괄 편집</h2>
           </div>
 
-          <div className="grid gap-2 lg:grid-cols-[1fr_160px_160px_160px_auto]">
+          <div className="grid min-w-0 gap-2 lg:grid-cols-[minmax(0,1fr)_160px_160px_160px_auto]">
             <input
               value={searchTerm}
               onChange={(event) => {
@@ -388,7 +388,7 @@ export default function ManualProductManager({ products, initialEditId }: Manual
             </button>
           </div>
 
-          <div className="grid gap-2 rounded-lg bg-slate-50 p-3 lg:grid-cols-[1fr_160px_160px_auto_auto_auto_auto] lg:items-center">
+          <div className="grid min-w-0 gap-2 rounded-lg bg-slate-50 p-3 lg:grid-cols-[minmax(0,1fr)_160px_160px_auto_auto_auto_auto] lg:items-center">
             <p className="text-sm font-bold text-slate-700">
               선택 {selectedIds.length.toLocaleString()}개 / 검색 결과 {filteredProducts.length.toLocaleString()}개
             </p>
@@ -444,7 +444,7 @@ export default function ManualProductManager({ products, initialEditId }: Manual
           <div className="px-4 py-10 text-center text-sm text-slate-500">조건에 맞는 상품이 없습니다.</div>
         ) : (
           <div className="divide-y divide-slate-100">
-            <div className="grid gap-3 px-4 py-3 text-sm font-bold text-slate-600 md:grid-cols-[auto_1fr_auto_auto] md:items-center">
+            <div className="grid min-w-0 gap-3 px-4 py-3 text-sm font-bold text-slate-600 md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:items-center">
               <input
                 type="checkbox"
                 checked={visibleProducts.length > 0 && visibleProducts.every((product) => selectedIds.includes(product.id))}
@@ -456,7 +456,7 @@ export default function ManualProductManager({ products, initialEditId }: Manual
               <span>작업</span>
             </div>
             {visibleProducts.map((product) => (
-              <div key={product.id} className="grid gap-3 px-4 py-3 text-sm md:grid-cols-[auto_1fr_auto_auto] md:items-center">
+              <div key={product.id} className="grid min-w-0 gap-3 px-4 py-3 text-sm md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:items-center">
                 <input
                   type="checkbox"
                   checked={selectedIds.includes(product.id)}

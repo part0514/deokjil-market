@@ -23,16 +23,16 @@ export default function AdminDashboard({ stats }: AdminDashboardProps) {
   ];
 
   return (
-    <section className="grid gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="grid w-full min-w-0 gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div>
         <p className="text-sm font-bold text-blue-600">대시보드</p>
         <h2 className="text-2xl font-extrabold">운영 현황</h2>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid min-w-0 gap-3 [grid-template-columns:repeat(auto-fit,minmax(140px,1fr))]">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-lg bg-slate-50 px-4 py-3">
-            <p className="text-xs font-bold text-slate-500">{card.label}</p>
+          <div key={card.label} className="min-w-0 rounded-lg bg-slate-50 px-4 py-3">
+            <p className="truncate text-xs font-bold text-slate-500">{card.label}</p>
             <p className="mt-1 text-2xl font-extrabold text-slate-950">
               {card.value.toLocaleString()}
             </p>
@@ -42,7 +42,7 @@ export default function AdminDashboard({ stats }: AdminDashboardProps) {
 
       <div>
         <h3 className="mb-3 text-sm font-extrabold text-slate-700">종류별 상품</h3>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-wrap gap-2">
           {stats.categoryCounts.map((item) => (
             <span
               key={item.category}
