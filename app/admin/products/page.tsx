@@ -96,8 +96,8 @@ export default async function AdminProductsPage({
   }));
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-4 py-8 text-slate-950 sm:px-6">
-      <div className="mx-auto w-full max-w-6xl min-w-0">
+    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
+      <div className="w-full min-w-0">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="mb-1 text-sm font-bold text-blue-600">관리자</p>
@@ -125,7 +125,7 @@ export default async function AdminProductsPage({
 
         <div className="grid w-full min-w-0 gap-8">
           <AdminDashboard stats={dashboardStats} />
-          <div className="grid w-full min-w-0 gap-8 2xl:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="grid w-full min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
             <div className="grid min-w-0 gap-8">
               <CrawlImporter />
               <NaverShoppingImporter />
