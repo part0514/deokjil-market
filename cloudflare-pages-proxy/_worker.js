@@ -1,9 +1,54 @@
 const ORIGIN = 'http://34.70.67.118.sslip.io';
 const PUBLIC_HOST = 'deokjilmarket.pages.dev';
+const BLOCKED_PATHS = [
+  '/.env',
+  '/wp-admin',
+  '/wp-login',
+  '/xmlrpc.php',
+  '/phpmyadmin',
+  '/server-status',
+];
+const BLOCKED_PATTERNS = [
+  /\.\./,
+  /%2e/i,
+  /%2f/i,
+  /%5c/i,
+  /file:/i,
+  /\/etc\/passwd/i,
+  /localhost/i,
+  /127\./,
+  /0\.0\.0\.0/,
+  /ip6-localhost/i,
+  /metadata\.google/i,
+  /resource=/i,
+  /asset=/i,
+  /lang=/i,
+  /template=/i,
+  /page=/i,
+];
 
-export default {
+function isSuspiciousRequest(url) {
+  const path = url.pathname.toLowerCase();
+  const target = `${url.pathname}${url.search}`;
+
+  return BLOCKED_PATHS.some((blockedPath) => path.startsWith(blockedPath)) ||
+    BLOCKED_PATTERNS.some((pattern) => pattern.test(target));
+}
+
+const worker = {
   async fetch(request) {
     const incomingUrl = new URL(request.url);
+
+    if (isSuspiciousRequest(incomingUrl)) {
+      return new Response('Blocked', {
+        status: 403,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Deokjil-Pages-Proxy': 'blocked',
+        },
+      });
+    }
+
     const originUrl = new URL(incomingUrl.pathname + incomingUrl.search, ORIGIN);
     const headers = new Headers(request.headers);
 
@@ -40,3 +85,5 @@ export default {
     });
   },
 };
+
+export default worker;

@@ -182,7 +182,7 @@ export default function CrawlImporter() {
             className="h-4 w-4 rounded border-slate-300"
             disabled={job.isRunning || isSubmitting}
           />
-          수집 중 실제 브라우저 화면 보이기
+          로컬 개발 환경에서만 브라우저 화면 보이기
         </label>
 
         <div className="flex flex-wrap gap-2">

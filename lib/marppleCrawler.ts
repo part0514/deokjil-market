@@ -614,6 +614,7 @@ async function saveProducts(target: CrawlTarget, products: CrawledProduct[], pla
 
 export async function crawlMarppleTargets(targets: CrawlTarget[], options: CrawlOptions = {}) {
   let browser: Browser | null = null;
+  const canShowBrowser = options.visible && process.env.NODE_ENV !== 'production';
 
   const closeBrowser = () => {
     void browser?.close().catch(() => undefined);
@@ -622,7 +623,11 @@ export async function crawlMarppleTargets(targets: CrawlTarget[], options: Crawl
   options.signal?.addEventListener('abort', closeBrowser, { once: true });
 
   try {
-    browser = await chromium.launch({ headless: !options.visible });
+    if (options.visible && !canShowBrowser) {
+      options.onLog?.('운영 서버에서는 브라우저 화면 표시를 사용할 수 없어 headless 모드로 수집합니다.');
+    }
+
+    browser = await chromium.launch({ headless: !canShowBrowser });
     const page = await browser.newPage();
     const results: CrawlResult[] = [];
 

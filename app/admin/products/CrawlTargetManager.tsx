@@ -194,7 +194,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
             type="checkbox"
             className="h-4 w-4 rounded border-slate-300"
           />
-          수집 중 브라우저 화면 보이기
+          로컬 개발 환경에서만 브라우저 화면 보이기
         </label>
 
         <button
@@ -227,7 +227,7 @@ export default function CrawlTargetManager({ targets }: CrawlTargetManagerProps)
                 </p>
                 {target.visible && (
                   <p className="mt-1 text-xs font-bold text-blue-600">
-                    브라우저 표시 수집
+                    로컬 브라우저 표시
                   </p>
                 )}
               </div>
