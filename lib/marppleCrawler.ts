@@ -256,6 +256,12 @@ async function collectSmartStoreProducts(page: Page, target: CrawlTarget, signal
   const fallbackProducts = await collectSmartStoreProductsFromNaverSearchApi(target);
   if (fallbackProducts.length > 0) return fallbackProducts;
 
+  if (hasNaverShoppingApiKeys()) {
+    throw new Error(
+      '네이버 쇼핑 검색 API 키는 정상으로 확인됐지만, 해당 검색어로 대상 스마트스토어 상품을 찾지 못했습니다. 수집 대상의 표시 이름을 실제 상품명/브랜드명에 가까운 검색어로 수정하거나 상품을 수동 등록해 주세요.',
+    );
+  }
+
   assertNotAborted(signal);
   await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await wait(page, 4_000, signal);
@@ -335,6 +341,12 @@ function normalizeImageUrl(url: string | undefined) {
   if (!url) return '';
   if (url.startsWith('//')) return `https:${url}`;
   return url;
+}
+
+function hasNaverShoppingApiKeys() {
+  return Boolean(
+    process.env['NAVER_SHOPPING_CLIENT_ID'] && process.env['NAVER_SHOPPING_CLIENT_SECRET'],
+  );
 }
 
 async function collectSmartStoreProductsFromNaverSearchApi(target: CrawlTarget) {
