@@ -125,7 +125,7 @@ export default async function AdminProductsPage({
 
         <div className="grid w-full min-w-0 gap-8">
           <AdminDashboard stats={dashboardStats} />
-          <div className="grid w-full min-w-0 gap-8 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="grid w-full min-w-0 gap-8 2xl:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
             <div className="grid min-w-0 gap-8">
               <CrawlImporter />
               <NaverShoppingImporter />
