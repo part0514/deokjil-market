@@ -29,7 +29,7 @@ export default function AdminDashboard({ stats }: AdminDashboardProps) {
         <h2 className="text-2xl font-extrabold">운영 현황</h2>
       </div>
 
-      <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {cards.map((card) => (
           <div key={card.label} className="min-w-0 rounded-lg bg-slate-50 px-4 py-3">
             <p className="truncate text-xs font-bold text-slate-500">{card.label}</p>
