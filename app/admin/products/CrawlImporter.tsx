@@ -257,7 +257,14 @@ export default function CrawlImporter() {
           </div>
         )}
 
-        <div className="max-h-72 min-w-0 overflow-auto rounded-lg bg-slate-950 p-4 font-mono text-xs text-slate-100">
+        <details
+          className="rounded-lg border border-slate-200 bg-slate-50"
+          open={job.isRunning || job.status === 'failed'}
+        >
+          <summary className="cursor-pointer px-4 py-3 text-sm font-bold text-slate-700">
+            수집 로그 {job.logs.length > 0 ? `(${job.logs.length})` : ''}
+          </summary>
+          <div className="mx-4 mb-4 max-h-36 min-w-0 overflow-auto rounded-lg bg-slate-950 p-3 font-mono text-xs text-slate-100">
           {job.logs.length > 0 ? (
             job.logs.map((log, index) => (
               <p key={`${log}-${index}`} className="break-all whitespace-pre-wrap">
@@ -267,7 +274,8 @@ export default function CrawlImporter() {
           ) : (
             <p className="text-slate-400">아직 수집 로그가 없습니다.</p>
           )}
-        </div>
+          </div>
+        </details>
       </section>
     </div>
   );
