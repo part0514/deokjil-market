@@ -96,9 +96,9 @@ export default async function AdminProductsPage({
   }));
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-4 py-8 text-slate-950">
-      <div className="mx-auto w-full max-w-6xl min-w-0">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-4 py-6 text-slate-950 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1180px] min-w-0">
+        <div className="mb-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
           <div>
             <p className="mb-1 text-sm font-bold text-blue-600">관리자</p>
             <h1 className="text-3xl font-extrabold">굿즈 운영 콘솔</h1>
@@ -123,16 +123,20 @@ export default async function AdminProductsPage({
           </div>
         </div>
 
-        <div className="grid w-full min-w-0 gap-8">
+        <div className="grid w-full min-w-0 gap-6">
           <AdminDashboard stats={dashboardStats} />
-          <div className="grid w-full min-w-0 gap-8 2xl:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
-            <div className="grid min-w-0 gap-8">
+          <div className="grid w-full min-w-0 gap-6">
+            <div className="grid min-w-0 gap-6">
               <CrawlImporter />
               <NaverShoppingImporter />
             </div>
-            <div className="grid min-w-0 gap-8">
-              <CrawlTargetManager targets={targets} />
-              <PasswordChangePanel />
+            <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+              <div className="min-w-0">
+                <CrawlTargetManager targets={targets} />
+              </div>
+              <aside className="min-w-0">
+                <PasswordChangePanel />
+              </aside>
             </div>
           </div>
           <ManualProductManager
