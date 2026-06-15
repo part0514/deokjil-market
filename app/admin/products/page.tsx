@@ -97,7 +97,7 @@ export default async function AdminProductsPage({
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-4 py-8 text-slate-950">
-      <div className="mx-auto w-full max-w-7xl min-w-0">
+      <div className="mx-auto w-full max-w-6xl min-w-0">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="mb-1 text-sm font-bold text-blue-600">관리자</p>
